@@ -1,0 +1,1871 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cadência · B Mídia</title>
+<style>
+  :root[data-theme="light"] {
+    --bg: #FAFAF8;
+    --bg-cell: #FFFFFF;
+    --bg-header: #F4F3F0;
+    --bg-elevated: #FFFFFF;
+    --text-primary: #040022;
+    --text-secondary: #5A5A5A;
+    --text-tertiary: #9A9A9A;
+    --border: #E1E1E1;
+    --border-strong: #C2C2C2;
+    --accent: #040022;
+    --accent-soft: rgba(4, 0, 34, 0.06);
+    --accent-medium: rgba(4, 0, 34, 0.4);
+    --accent-text: #FFFFFF;
+    --status-ideia: #C2C2C2;
+    --status-criacao: #C9A24A;
+    --status-aprovado: #4A6FA5;
+    --status-publicado: #6E8F6E;
+    --danger: #A04545;
+    --shadow: 0 8px 32px rgba(4, 0, 34, 0.12);
+    --shadow-sm: 0 2px 12px rgba(4, 0, 34, 0.08);
+  }
+  :root[data-theme="dark"] {
+    --bg: #040022;
+    --bg-cell: #0A0830;
+    --bg-header: #14112E;
+    --bg-elevated: #1A1740;
+    --text-primary: #E8E7EE;
+    --text-secondary: #B5B3C5;
+    --text-tertiary: #7C7A92;
+    --border: #1F1C40;
+    --border-strong: #2E2B52;
+    --accent: #8B9DD4;
+    --accent-soft: rgba(139, 157, 212, 0.12);
+    --accent-medium: rgba(139, 157, 212, 0.4);
+    --accent-text: #040022;
+    --status-ideia: #4A4860;
+    --status-criacao: #B89045;
+    --status-aprovado: #7090C9;
+    --status-publicado: #7DAA7D;
+    --danger: #C97777;
+    --shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.3);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { transition: background-color 0.25s, color 0.25s; }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--bg); color: var(--text-primary);
+    padding: 2rem; min-height: 100vh; font-size: 14px;
+  }
+
+  .header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;
+  }
+  .brand-block h1 {
+    font-family: 'Tinos', 'Times New Roman', serif;
+    font-size: 32px; font-weight: 400; color: var(--text-primary);
+    letter-spacing: -0.02em; line-height: 1;
+  }
+  .brand-block .subtitle {
+    font-size: 11px; color: var(--text-tertiary);
+    letter-spacing: 0.18em; text-transform: uppercase; margin-top: 6px;
+  }
+
+  .toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .toolbar select, .toolbar button {
+    font-size: 12px; padding: 7px 12px; height: 34px;
+    border-radius: 6px; border: 1px solid var(--border-strong);
+    background: var(--bg-cell); color: var(--text-primary);
+    font-family: inherit; cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .toolbar select { padding-right: 28px; }
+  .toolbar button:hover { background: var(--bg-header); }
+  .btn-primary {
+    background: var(--accent) !important; color: var(--accent-text) !important;
+    border-color: var(--accent) !important;
+  }
+  .btn-primary:hover { opacity: 0.88; }
+  .icon-btn {
+    width: 34px; padding: 0 !important;
+    display: flex; align-items: center; justify-content: center; font-size: 15px;
+  }
+
+  .client-mode-banner {
+    display: none; padding: 10px 16px; margin-bottom: 1rem;
+    background: var(--accent-soft); border-radius: 6px;
+    color: var(--text-primary); font-size: 12px;
+    border-left: 3px solid var(--accent);
+    align-items: center; gap: 12px;
+  }
+  body.client-mode .client-mode-banner { display: flex; }
+  .client-mode-banner strong { font-weight: 500; }
+  .client-mode-banner button {
+    margin-left: auto; padding: 4px 10px; font-size: 11px;
+    background: transparent; border: 1px solid var(--border-strong);
+    color: var(--text-secondary); border-radius: 4px; cursor: pointer;
+    font-family: inherit;
+  }
+  body.client-mode .agency-only { display: none !important; }
+  body.url-client-mode .client-mode-banner button { display: none !important; }
+
+  .month-nav { display: flex; align-items: center; gap: 12px; margin-bottom: 1.25rem; }
+  .month-nav button:not(.today-btn) {
+    width: 32px; height: 32px; border-radius: 6px; cursor: pointer;
+    font-size: 14px; display: flex; align-items: center; justify-content: center;
+    background: var(--bg-cell); border: 1px solid var(--border-strong); color: var(--text-primary);
+  }
+  .month-nav button:hover { background: var(--bg-header); }
+  .month-label {
+    font-family: 'Tinos', 'Times New Roman', serif;
+    font-size: 22px; font-weight: 400; color: var(--text-primary);
+    letter-spacing: -0.01em; min-width: 200px;
+  }
+  .today-btn {
+    margin-left: 8px; padding: 6px 14px;
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    border-radius: 6px; border: 1px solid var(--border-strong);
+    background: var(--bg-cell); color: var(--text-secondary);
+    cursor: pointer; font-family: inherit; white-space: nowrap;
+    display: inline-flex; align-items: center;
+  }
+  .today-btn:hover { background: var(--bg-header); }
+
+  .cal-grid {
+    display: grid; grid-template-columns: repeat(7, 1fr);
+    border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+    background: var(--border); gap: 1px;
+  }
+  .day-header {
+    padding: 12px 8px; font-size: 11px; font-weight: 500;
+    color: var(--text-tertiary); text-align: center;
+    background: var(--bg-header);
+    letter-spacing: 0.18em; text-transform: uppercase;
+  }
+  .day-cell {
+    background: var(--bg-cell); min-height: 130px; padding: 8px;
+    cursor: pointer; display: flex; flex-direction: column;
+    transition: background 0.15s; position: relative;
+  }
+  .day-cell:hover { background: var(--bg-header); }
+  .day-cell.other-month .day-number { color: var(--text-tertiary); opacity: 0.5; }
+  .day-cell.today { background: var(--accent-soft); }
+  .day-cell.today .day-number {
+    background: var(--accent); color: var(--accent-text);
+    width: 22px; height: 22px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+  }
+  .day-number {
+    font-size: 13px; font-weight: 500; color: var(--text-primary); margin-bottom: 6px;
+  }
+
+  .post-chip {
+    background: var(--bg-cell); border: 1px solid var(--border);
+    border-left: 3px solid var(--accent); border-radius: 4px;
+    padding: 4px 6px; margin-bottom: 3px;
+    font-size: 11px; line-height: 1.3; cursor: pointer;
+    display: flex; align-items: center; gap: 4px;
+    overflow: hidden;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .post-chip:hover { border-color: var(--accent-medium); background: var(--bg-header); }
+  .post-chip.is-approved { border-left-color: var(--status-aprovado); }
+  .post-chip.is-published { border-left-color: var(--status-publicado); }
+  .post-chip .chip-platform {
+    font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--text-tertiary); font-weight: 500; flex-shrink: 0;
+  }
+  .post-chip .chip-title {
+    color: var(--text-primary); font-weight: 400;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    flex: 1; min-width: 0;
+  }
+  .post-chip .chip-status-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+  .post-chip .chip-comment-icon { font-size: 10px; color: var(--text-tertiary); flex-shrink: 0; }
+  .post-chip .chip-attachment-icon { font-size: 10px; color: var(--text-tertiary); flex-shrink: 0; }
+  .more-indicator { font-size: 10px; color: var(--text-tertiary); padding: 2px 4px; margin-top: 2px; letter-spacing: 0.05em; }
+
+  /* Hover preview */
+  .hover-preview {
+    position: fixed; z-index: 500;
+    width: 280px; padding: 14px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    pointer-events: none;
+    opacity: 0; transform: translateY(4px);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+  }
+  .hover-preview.visible { opacity: 1; transform: translateY(0); }
+  .hover-thumb {
+    width: 100%; height: 140px; object-fit: cover;
+    border-radius: 6px; background: var(--bg-header);
+    margin-bottom: 10px; display: block;
+  }
+  .hover-thumb-placeholder {
+    width: 100%; height: 80px;
+    background: var(--bg-header); border-radius: 6px;
+    margin-bottom: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; color: var(--text-tertiary);
+    letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .hover-meta {
+    display: flex; gap: 8px; align-items: center; margin-bottom: 6px;
+  }
+  .hover-platform {
+    font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--text-tertiary); font-weight: 500;
+  }
+  .hover-status {
+    font-size: 10px; padding: 1px 8px; border-radius: 3px;
+    background: var(--bg-header); color: var(--text-secondary);
+  }
+  .hover-title {
+    font-family: 'Tinos', serif; font-size: 16px;
+    color: var(--text-primary); line-height: 1.3; margin-bottom: 4px;
+  }
+  .hover-client { font-size: 11px; color: var(--text-secondary); margin-bottom: 8px; }
+  .hover-copy {
+    font-size: 12px; color: var(--text-secondary); line-height: 1.5;
+    border-top: 1px solid var(--border); padding-top: 8px;
+    margin-top: 4px;
+    overflow: hidden; display: -webkit-box;
+    -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+  }
+  .hover-footer {
+    margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border);
+    display: flex; gap: 12px; font-size: 10px; color: var(--text-tertiary);
+    letter-spacing: 0.05em;
+  }
+
+  /* Drawer */
+  .drawer-bg { display: none; position: fixed; inset: 0; background: rgba(4, 0, 34, 0.45); z-index: 90; }
+  .drawer-bg.open { display: block; }
+  .drawer {
+    position: fixed; top: 0; right: 0; height: 100vh;
+    width: 440px; max-width: 95vw;
+    background: var(--bg); border-left: 1px solid var(--border-strong);
+    z-index: 100; transform: translateX(100%);
+    transition: transform 0.25s ease;
+    display: flex; flex-direction: column;
+  }
+  .drawer.open { transform: translateX(0); }
+  .drawer-header {
+    padding: 1.5rem 1.5rem 1rem; border-bottom: 1px solid var(--border); position: relative;
+  }
+  .drawer-date {
+    font-family: 'Tinos', serif; font-size: 24px; color: var(--text-primary); letter-spacing: -0.01em;
+  }
+  .drawer-weekday {
+    font-size: 11px; color: var(--text-tertiary);
+    letter-spacing: 0.18em; text-transform: uppercase; margin-top: 4px;
+  }
+  .drawer-close {
+    position: absolute; top: 1.25rem; right: 1.25rem;
+    background: none; border: none; cursor: pointer;
+    font-size: 22px; color: var(--text-secondary); line-height: 1;
+  }
+  .drawer-body { flex: 1; overflow-y: auto; padding: 1rem 1.5rem; }
+  .drawer-section-title {
+    font-size: 11px; color: var(--text-tertiary);
+    letter-spacing: 0.18em; text-transform: uppercase;
+    margin-bottom: 0.75rem; margin-top: 1rem;
+  }
+  .drawer-section-title:first-child { margin-top: 0; }
+
+  .drawer-post {
+    background: var(--bg-cell); border: 1px solid var(--border);
+    border-radius: 6px; padding: 12px; margin-bottom: 8px;
+    cursor: pointer; transition: border-color 0.15s;
+  }
+  .drawer-post:hover { border-color: var(--accent-medium); }
+  .drawer-post-meta { display: flex; gap: 10px; align-items: center; margin-bottom: 6px; }
+  .drawer-post-platform {
+    font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--text-tertiary); font-weight: 500;
+  }
+  .drawer-post-status {
+    font-size: 10px; letter-spacing: 0.05em;
+    padding: 1px 8px; border-radius: 3px;
+    background: var(--bg-header); color: var(--text-secondary);
+  }
+  .drawer-post-title { font-size: 14px; font-weight: 500; color: var(--text-primary); line-height: 1.3; }
+  .drawer-post-actions {
+    display: flex; gap: 8px; margin-top: 8px;
+    padding-top: 8px; border-top: 1px solid var(--border);
+  }
+  .drawer-post-actions button {
+    font-size: 11px; padding: 4px 10px;
+    border: 1px solid var(--border-strong); border-radius: 4px;
+    background: transparent; color: var(--text-secondary);
+    cursor: pointer; font-family: inherit;
+  }
+  .drawer-post-actions button:hover { background: var(--bg-header); }
+  .drawer-post-actions .btn-del {
+    margin-left: auto; color: var(--danger); border-color: var(--danger);
+  }
+  .drawer-post-actions .btn-del:hover { background: var(--accent-soft); }
+  .drawer-empty { text-align: center; color: var(--text-tertiary); padding: 2rem 0; font-size: 12px; }
+
+  .drawer-footer { padding: 1rem 1.5rem; border-top: 1px solid var(--border); }
+  .drawer-add-btn {
+    width: 100%; padding: 10px;
+    background: var(--accent); color: var(--accent-text);
+    border: none; border-radius: 6px;
+    font-size: 13px; font-weight: 500;
+    cursor: pointer; font-family: inherit;
+    letter-spacing: 0.02em;
+  }
+  .drawer-add-btn:hover { opacity: 0.9; }
+
+  /* Modal */
+  .modal-bg {
+    display: none; position: fixed; inset: 0;
+    background: rgba(4, 0, 34, 0.55); z-index: 200;
+    align-items: center; justify-content: center; padding: 1rem;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    background: var(--bg); border-radius: 12px;
+    padding: 2rem; width: 560px; max-width: 100%;
+    max-height: 90vh; overflow-y: auto;
+    box-shadow: var(--shadow);
+  }
+  .modal h3 {
+    font-family: 'Tinos', serif;
+    font-size: 22px; font-weight: 400; color: var(--text-primary);
+    margin-bottom: 1.25rem;
+  }
+  .modal label {
+    font-size: 11px; color: var(--text-tertiary);
+    letter-spacing: 0.12em; text-transform: uppercase;
+    display: block; margin-bottom: 5px; margin-top: 12px;
+  }
+  .modal label:first-of-type { margin-top: 0; }
+  .modal input, .modal select, .modal textarea {
+    width: 100%; font-size: 13px; padding: 8px 12px;
+    border: 1px solid var(--border-strong); border-radius: 6px;
+    background: var(--bg-cell); color: var(--text-primary);
+    font-family: inherit;
+  }
+  .modal input:focus, .modal select:focus, .modal textarea:focus {
+    outline: none; border-color: var(--accent);
+  }
+  .modal textarea { min-height: 70px; resize: vertical; }
+  .modal-actions {
+    display: flex; gap: 8px; margin-top: 1.5rem; justify-content: flex-end;
+  }
+  .modal-actions button {
+    font-size: 13px; padding: 8px 18px; cursor: pointer;
+    border-radius: 6px; font-family: inherit;
+  }
+  .btn-cancel {
+    border: 1px solid var(--border-strong); background: transparent;
+    color: var(--text-secondary);
+  }
+  .btn-cancel:hover { background: var(--bg-header); }
+  .btn-save { background: var(--accent); color: var(--accent-text); border: none; }
+  .btn-save:hover { opacity: 0.9; }
+
+  /* Attachments section */
+  .attachments-section { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+  .attachments-title { font-family: 'Tinos', serif; font-size: 18px; color: var(--text-primary); margin-bottom: 4px; }
+  .attachments-subtitle {
+    font-size: 11px; color: var(--text-tertiary);
+    letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1rem;
+  }
+  .attachments-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+  .attachment-item {
+    display: flex; gap: 12px; align-items: center;
+    padding: 10px 12px;
+    background: var(--bg-cell); border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  .attachment-thumb {
+    width: 56px; height: 56px; border-radius: 6px;
+    object-fit: cover; flex-shrink: 0;
+    background: var(--bg-header);
+    cursor: pointer;
+  }
+  .attachment-thumb-video {
+    width: 56px; height: 56px; border-radius: 6px;
+    background: var(--bg-header); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; color: var(--text-secondary);
+    cursor: pointer; position: relative;
+    overflow: hidden;
+  }
+  .attachment-thumb-video video {
+    width: 100%; height: 100%; object-fit: cover;
+  }
+  .attachment-thumb-video .play-icon {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 24px; height: 24px; border-radius: 50%;
+    background: rgba(0,0,0,0.55); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px;
+  }
+  .attachment-info { flex: 1; min-width: 0; }
+  .attachment-name {
+    font-size: 13px; color: var(--text-primary);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .attachment-meta { font-size: 10px; color: var(--text-tertiary); margin-top: 2px; letter-spacing: 0.05em; }
+  .attachment-actions { display: flex; gap: 6px; flex-shrink: 0; }
+  .attachment-actions button {
+    font-size: 11px; padding: 4px 10px;
+    border: 1px solid var(--border-strong); border-radius: 4px;
+    background: transparent; color: var(--text-secondary);
+    cursor: pointer; font-family: inherit;
+  }
+  .attachment-actions button:hover { background: var(--bg-header); }
+  .attachment-actions .btn-del-att { color: var(--danger); border-color: var(--danger); }
+  .attachment-actions .btn-del-att:hover { background: var(--accent-soft); }
+
+  .attachments-empty {
+    text-align: center; padding: 1rem 0; color: var(--text-tertiary);
+    font-size: 12px; border: 1px dashed var(--border-strong); border-radius: 8px;
+  }
+
+  .upload-area {
+    margin-top: 8px;
+    padding: 16px;
+    border: 1px dashed var(--border-strong);
+    border-radius: 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .upload-area:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .upload-area input[type="file"] { display: none; }
+  .upload-area-text { font-size: 13px; color: var(--text-primary); }
+  .upload-area-hint {
+    font-size: 11px; color: var(--text-tertiary);
+    margin-top: 4px; letter-spacing: 0.05em;
+  }
+
+  /* Lightbox */
+  .lightbox-bg {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0, 0, 0, 0.85); z-index: 400;
+    align-items: center; justify-content: center;
+    padding: 2rem;
+  }
+  .lightbox-bg.open { display: flex; }
+  .lightbox-content {
+    max-width: 92vw; max-height: 92vh;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .lightbox-content img, .lightbox-content video {
+    max-width: 100%; max-height: 92vh;
+    border-radius: 6px; display: block;
+  }
+  .lightbox-close {
+    position: fixed; top: 20px; right: 24px;
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+    color: white; font-size: 22px; line-height: 1;
+    width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; z-index: 401;
+  }
+  .lightbox-close:hover { background: rgba(255,255,255,0.2); }
+
+  /* Approval section */
+  .approval-section { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+  .approval-title { font-family: 'Tinos', serif; font-size: 18px; color: var(--text-primary); margin-bottom: 4px; }
+  .approval-subtitle {
+    font-size: 11px; color: var(--text-tertiary);
+    letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1rem;
+  }
+  .approval-status {
+    padding: 12px 14px; border-radius: 8px;
+    background: var(--bg-cell); border: 1px solid var(--border);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 10px; font-size: 13px;
+  }
+  .approval-status.is-approved {
+    background: rgba(110, 143, 110, 0.08);
+    border-color: rgba(110, 143, 110, 0.3);
+  }
+  .approval-status .check {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--status-publicado); color: white;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 14px;
+  }
+  .approval-status.is-pending .check {
+    background: transparent; border: 1.5px dashed var(--border-strong);
+    color: var(--text-tertiary);
+  }
+  .approval-status .approval-text-main { font-weight: 500; color: var(--text-primary); }
+  .approval-status .approval-text-sub { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+
+  .comments-list { margin-bottom: 1rem; max-height: 220px; overflow-y: auto; }
+  .comment-item {
+    padding: 10px 12px;
+    background: var(--bg-cell); border: 1px solid var(--border);
+    border-radius: 6px; margin-bottom: 6px; font-size: 13px;
+  }
+  .comment-meta {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 11px; color: var(--text-tertiary); margin-bottom: 4px;
+  }
+  .comment-author { font-weight: 500; color: var(--text-secondary); letter-spacing: 0.05em; }
+  .comment-time { font-size: 10px; }
+  .comment-text { color: var(--text-primary); line-height: 1.5; white-space: pre-wrap; }
+  .comments-empty { font-size: 12px; color: var(--text-tertiary); text-align: center; padding: 12px 0; }
+
+  .comment-input-row { display: flex; gap: 6px; margin-bottom: 1rem; }
+  .comment-input-row textarea {
+    flex: 1; min-height: 50px; max-height: 120px;
+    padding: 8px 12px; font-size: 13px;
+    border: 1px solid var(--border-strong); border-radius: 6px;
+    background: var(--bg-cell); color: var(--text-primary);
+    font-family: inherit; resize: vertical;
+  }
+
+  .approval-actions { display: flex; gap: 8px; }
+  .approval-actions button {
+    flex: 1; padding: 12px; font-size: 13px;
+    border-radius: 6px; cursor: pointer; font-family: inherit; font-weight: 500;
+  }
+  .btn-approve { background: var(--status-publicado); color: white; border: none; }
+  .btn-approve:hover { opacity: 0.9; }
+  .btn-approve:disabled {
+    background: var(--bg-header); color: var(--text-tertiary); cursor: not-allowed;
+  }
+  .btn-comment {
+    background: transparent; color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+  }
+  .btn-comment:hover { background: var(--bg-header); }
+
+  /* Client manager */
+  .client-list { display: flex; flex-direction: column; gap: 6px; max-height: 280px; overflow-y: auto; }
+  .client-item {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 10px; border: 1px solid var(--border);
+    border-radius: 6px; background: var(--bg-cell);
+  }
+  .client-item input {
+    flex: 1; border: none; background: transparent;
+    font-size: 13px; color: var(--text-primary); padding: 0; font-family: inherit;
+  }
+  .client-item input:focus { outline: 1px solid var(--accent); border-radius: 3px; padding: 2px 4px; }
+  .client-item-del {
+    background: none; border: none; cursor: pointer;
+    color: var(--text-tertiary); font-size: 16px; padding: 0 4px;
+  }
+  .client-item-del:hover { color: var(--danger); }
+  .client-add { display: flex; gap: 6px; margin-top: 12px; }
+  .client-add input { flex: 1; }
+  .client-add button {
+    padding: 0 14px; background: var(--accent); color: var(--accent-text);
+    border: none; border-radius: 6px; cursor: pointer;
+    font-size: 12px; font-family: inherit;
+  }
+
+  .status-Ideia { background: var(--status-ideia); }
+  .status-EmCriacao { background: var(--status-criacao); }
+  .status-Aprovado { background: var(--status-aprovado); }
+  .status-Publicado { background: var(--status-publicado); }
+
+  .footer {
+    margin-top: 2rem; font-size: 11px; color: var(--text-tertiary);
+    text-align: center; letter-spacing: 0.08em;
+  }
+
+  body.client-mode .modal-edit-fields { display: none; }
+  body.client-mode .upload-area { display: none; }
+  body.client-mode .btn-del-att { display: none; }
+  body.client-mode .post-readonly-view { display: block; }
+  body:not(.client-mode) .post-readonly-view { display: none; }
+
+  .post-readonly-view {
+    padding: 1rem; background: var(--bg-cell);
+    border-radius: 8px; border: 1px solid var(--border);
+    margin-bottom: 1rem;
+  }
+  .post-readonly-meta { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
+  .post-readonly-platform {
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-tertiary);
+  }
+  .post-readonly-date { font-size: 11px; color: var(--text-secondary); margin-left: auto; }
+  .post-readonly-title {
+    font-family: 'Tinos', serif; font-size: 20px; color: var(--text-primary);
+    line-height: 1.3; margin-bottom: 8px;
+  }
+  .post-readonly-copy {
+    font-size: 13px; color: var(--text-secondary); line-height: 1.6;
+    white-space: pre-wrap;
+  }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+  <script>
+    window.CADENCIA_CONFIG = {"DEMO": true, "SUPABASE_URL": "", "SUPABASE_KEY": "", "BRAND": {"name": "Touro Digital", "subtitle": "Calendário Editorial", "owner": "", "fonts": {"googleUrl": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Oswald:wght@500;600;700&display=swap", "display": "'Oswald','Arial Narrow',sans-serif", "body": "'Inter',system-ui,-apple-system,sans-serif"}, "colors": {"light": {"bg": "#FFFFFF", "bg-cell": "#FFFFFF", "bg-header": "#F5F5F5", "bg-elevated": "#FFFFFF", "text-primary": "#141414", "text-secondary": "#5C5C5C", "text-tertiary": "#9A9A9A", "border": "#ECECEC", "border-strong": "#D6D6D6", "accent": "#FF0000", "accent-soft": "rgba(255,0,0,0.06)", "accent-medium": "rgba(255,0,0,0.45)", "accent-text": "#FFFFFF", "status-ideia": "#C2C2C2", "status-criacao": "#C9A24A", "status-aprovado": "#4B8F6B", "status-publicado": "#5B7BA6", "danger": "#B00020", "shadow": "0 8px 32px rgba(0,0,0,0.12)", "shadow-sm": "0 2px 12px rgba(0,0,0,0.08)"}, "dark": {"bg": "#0A0A0A", "bg-cell": "#151515", "bg-header": "#1C1C1C", "bg-elevated": "#1F1F1F", "text-primary": "#F2F2F2", "text-secondary": "#B8B8B8", "text-tertiary": "#7E7E7E", "border": "#262626", "border-strong": "#3A3A3A", "accent": "#FF2A2A", "accent-soft": "rgba(255,42,42,0.15)", "accent-medium": "rgba(255,42,42,0.5)", "accent-text": "#FFFFFF", "status-ideia": "#4A4A4A", "status-criacao": "#B8924A", "status-aprovado": "#6FB58C", "status-publicado": "#7A9BC9", "danger": "#E5484D", "shadow": "0 8px 32px rgba(0,0,0,0.55)", "shadow-sm": "0 2px 12px rgba(0,0,0,0.35)"}}, "logo": {"light": "data:image/png;base64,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", "dark": "data:image/png;base64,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"}}};
+  </script>
+</head>
+<body>
+
+<!-- Login (admin) -->
+<div class="modal-bg" id="login-bg" style="z-index:300; display:none;">
+  <div class="modal" style="width:380px;">
+    <h3 id="login-brand">Cadência</h3>
+    <p style="font-size:12px; color:var(--text-secondary); margin-bottom:1rem; letter-spacing:0.04em;">Acesso da equipe</p>
+    <label>E-mail</label>
+    <input type="email" id="login-email" autocomplete="username" />
+    <label>Senha</label>
+    <input type="password" id="login-pass" autocomplete="current-password" onkeypress="if(event.key==='Enter') doLogin()" />
+    <div id="login-error" style="color:var(--danger); font-size:12px; margin-top:8px; display:none;"></div>
+    <div class="modal-actions">
+      <button class="btn-save" id="login-btn" onclick="doLogin()" style="width:100%;">Entrar</button>
+    </div>
+  </div>
+</div>
+
+
+<div class="header">
+  <div class="brand-block">
+    <h1>Cadência</h1>
+    <div class="subtitle">Calendário Editorial · B Mídia</div>
+  </div>
+  <div class="toolbar">
+    <select id="filter-client"><option value="">Todos os clientes</option></select>
+    <select id="filter-channel" class="agency-only">
+      <option value="">Todos os canais</option>
+      <option value="ig">Instagram</option>
+      <option value="reels">Reels</option>
+      <option value="stories">Stories</option>
+      <option value="tiktok">TikTok</option>
+      <option value="shorts">Shorts</option>
+      <option value="threads">Threads</option>
+    </select>
+    <button class="agency-only" onclick="openClientManager()">Gerenciar clientes</button>
+    <button class="agency-only" onclick="enterClientMode()">Modo cliente</button>
+    <button class="icon-btn" onclick="toggleTheme()" id="theme-btn" title="Alternar tema">◐</button>
+    <button class="btn-primary agency-only" onclick="openModal()">+ Novo conteúdo</button>
+  </div>
+</div>
+
+<div class="client-mode-banner">
+  <span><strong id="client-mode-name">Cliente</strong> · você está visualizando o calendário no modo de aprovação</span>
+  <button onclick="exitClientMode()">Sair do modo cliente</button>
+</div>
+
+<div class="month-nav">
+  <button onclick="shiftMonth(-1)">‹</button>
+  <span class="month-label" id="month-label"></span>
+  <button onclick="shiftMonth(1)">›</button>
+  <button class="today-btn" onclick="goToday()">Hoje</button>
+</div>
+
+<div class="cal-grid" id="cal-grid"></div>
+
+<!-- Drawer -->
+<div class="drawer-bg" id="drawer-bg" onclick="closeDrawer(event)"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-header">
+    <button class="drawer-close" onclick="closeDrawer()">×</button>
+    <div class="drawer-date" id="drawer-date">—</div>
+    <div class="drawer-weekday" id="drawer-weekday">—</div>
+  </div>
+  <div class="drawer-body" id="drawer-body"></div>
+  <div class="drawer-footer agency-only">
+    <button class="drawer-add-btn" onclick="addPostToDay()">+ Adicionar conteúdo nesse dia</button>
+  </div>
+</div>
+
+<!-- Modal post -->
+<div class="modal-bg" id="modal-bg">
+  <div class="modal">
+    <h3 id="modal-title">Novo conteúdo</h3>
+
+    <div class="modal-edit-fields">
+      <label>Cliente</label>
+      <select id="m-client"></select>
+      <label>Canal</label>
+      <select id="m-channel">
+        <option value="ig">Instagram</option>
+        <option value="reels">Reels</option>
+        <option value="stories">Stories</option>
+        <option value="tiktok">TikTok</option>
+        <option value="shorts">Shorts</option>
+        <option value="threads">Threads</option>
+      </select>
+      <label>Título / tema</label>
+      <input type="text" id="m-title" placeholder="Ex: Carrossel sobre posicionamento" />
+      <label>Legenda / copy</label>
+      <textarea id="m-copy" placeholder="Texto do post..."></textarea>
+      <label>Data</label>
+      <input type="date" id="m-date" />
+      <label>Status</label>
+      <select id="m-status">
+        <option value="Ideia">Ideia</option>
+        <option value="Em criação">Em criação</option>
+        <option value="Aprovado">Aprovado</option>
+        <option value="Publicado">Publicado</option>
+      </select>
+    </div>
+
+    <div class="post-readonly-view" id="post-readonly-view"></div>
+
+    <!-- Attachments -->
+    <div class="attachments-section" id="attachments-section" style="display:none;">
+      <div class="attachments-title">Designs e vídeos</div>
+      <div class="attachments-subtitle">Tudo o que o cliente precisa ver para aprovar</div>
+
+      <div class="attachments-list" id="attachments-list"></div>
+
+      <label class="upload-area" id="upload-area">
+        <input type="file" id="file-input" accept="image/*,video/*" multiple />
+        <div class="upload-area-text">Clique para enviar imagens ou vídeos</div>
+        <div class="upload-area-hint">PNG, JPG, MP4, MOV — até 100MB por arquivo</div>
+      </label>
+    </div>
+
+    <!-- Approval -->
+    <div class="approval-section" id="approval-section" style="display:none;">
+      <div class="approval-title">Aprovação do cliente</div>
+      <div class="approval-subtitle" id="approval-subtitle">Aguardando revisão</div>
+
+      <div class="approval-status" id="approval-status"></div>
+
+      <div class="drawer-section-title" style="margin-top: 1rem;">Comentários</div>
+      <div class="comments-list" id="comments-list"></div>
+
+      <div class="comment-input-row">
+        <textarea id="comment-input" placeholder="Adicione um comentário..."></textarea>
+      </div>
+
+      <div class="approval-actions">
+        <button class="btn-comment" onclick="addCommentOnly()">Comentar</button>
+        <button class="btn-approve" id="approve-btn" onclick="approveContent()">✓ Aprovar conteúdo</button>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Fechar</button>
+      <button class="btn-save agency-only" onclick="savePost()" id="save-btn">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Client manager modal -->
+<div class="modal-bg" id="client-modal-bg">
+  <div class="modal">
+    <h3>Gerenciar clientes</h3>
+    <div class="client-list" id="client-list"></div>
+    <div class="client-add">
+      <input type="text" id="new-client-input" placeholder="Nome do novo cliente" onkeypress="if(event.key==='Enter') addClient()" />
+      <button onclick="addClient()">Adicionar</button>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-save" onclick="closeClientManager()">Pronto</button>
+    </div>
+  </div>
+</div>
+
+<!-- Client mode picker -->
+<div class="modal-bg" id="cm-picker-bg">
+  <div class="modal">
+    <h3>Modo cliente</h3>
+    <p style="font-size:13px; color:var(--text-secondary); line-height:1.5; margin-bottom:1rem;">
+      Selecione qual cliente vai acessar essa visualização. O calendário vai mostrar somente os conteúdos desse cliente, com edição desabilitada e aprovação habilitada.
+    </p>
+    <label>Cliente</label>
+    <select id="cm-picker-select"></select>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeClientPicker()">Cancelar</button>
+      <button class="btn-save" onclick="confirmClientMode()">Entrar no modo cliente</button>
+    </div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox-bg" id="lightbox-bg" onclick="closeLightbox(event)">
+  <button class="lightbox-close" onclick="closeLightbox()">×</button>
+  <div class="lightbox-content" id="lightbox-content"></div>
+</div>
+
+<!-- Hover preview -->
+<div class="hover-preview" id="hover-preview"></div>
+
+<div class="footer">CADÊNCIA · B MÍDIA</div>
+
+<script>
+// ============================================================
+// Cadência · App conectado ao Supabase
+// Config e marca ficam em window.CADENCIA_CONFIG (topo do HTML)
+// ============================================================
+const cfg = window.CADENCIA_CONFIG;
+const sb  = (window.supabase && cfg.SUPABASE_URL) ? window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_KEY) : null;
+
+const THEME_KEY = 'cadencia_theme';
+const MAX_FILE_SIZE = 100 * 1024 * 1024; // 100MB
+
+const DAYS_FULL  = ['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
+const DAYS_SHORT = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const MONTHS = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const PLATFORM_LABELS = { ig:'Instagram', reels:'Reels', stories:'Stories', tiktok:'TikTok', shorts:'Shorts', threads:'Threads' };
+const PLATFORM_ABBR   = { ig:'IG', reels:'RE', stories:'ST', tiktok:'TT', shorts:'SH', threads:'TH' };
+const STATUS_CLASS = { 'Ideia':'status-Ideia','Em criação':'status-EmCriacao','Aprovado':'status-Aprovado','Publicado':'status-Publicado' };
+
+let state = { posts: [], clients: [] }; // clients: [{id,name,access_token}]
+let viewYear, viewMonth;
+let editingId = null;   // uuid do post em edição
+let drawerDate = null;
+let clientMode = null;  // NOME do cliente quando em modo cliente (preview ou token)
+let clientToken = null; // token quando aberto por link de cliente (?token=)
+let isAdmin = false;
+
+// ============================================================
+// Marca (fácil de trocar depois)
+// ============================================================
+function applyBrand() {
+  const b = cfg.BRAND || {};
+  const name = b.name || 'Cadência';
+  document.title = name + (b.owner ? ' · ' + b.owner : '');
+
+  // Fontes (Google Fonts)
+  if (b.fonts && b.fonts.googleUrl) {
+    const l = document.createElement('link');
+    l.rel = 'stylesheet'; l.href = b.fonts.googleUrl;
+    document.head.appendChild(l);
+  }
+
+  // Paleta + fontes + regras de logo, tudo num <style> injetado
+  const disp = (b.fonts && b.fonts.display) || "'Tinos', serif";
+  const bodyF = (b.fonts && b.fonts.body) || "'Inter', system-ui, sans-serif";
+  const varsOf = (sel, obj) => obj ? sel + '{' + Object.entries(obj).map(([k, v]) => '--' + k + ':' + v + ';').join('') + '}' : '';
+  let css = '';
+  if (b.colors) {
+    css += varsOf(':root[data-theme="light"]', b.colors.light);
+    css += varsOf(':root[data-theme="dark"]',  b.colors.dark);
+  }
+  css += 'body{font-family:' + bodyF + ';}';
+  css += '.brand-block h1,.month-label,.drawer-date,.modal h3,.hover-title,.attachments-title,.approval-title,.post-readonly-title{font-family:' + disp + ' !important;}';
+  css += '.brand-logo{height:34px;width:auto;display:block;} .login-logo{height:30px;width:auto;display:block;margin-bottom:6px;}';
+  css += ':root[data-theme="light"] .brand-logo-dark,:root[data-theme="light"] .login-logo-dark{display:none;}';
+  css += ':root[data-theme="dark"] .brand-logo-light,:root[data-theme="dark"] .login-logo-light{display:none;}';
+  css += '.day-cell.drag-over{outline:2px dashed var(--accent);outline-offset:-3px;background:var(--accent-soft);}';
+  css += '.post-chip[draggable="true"]{cursor:grab;} .post-chip[draggable="true"]:active{cursor:grabbing;}';
+  const st = document.createElement('style');
+  st.textContent = css;
+  document.head.appendChild(st);
+
+  const hasLogo = b.logo && b.logo.light && b.logo.dark;
+
+  const h1 = document.querySelector('.brand-block h1');
+  if (h1) {
+    if (hasLogo) h1.innerHTML = `<img class="brand-logo brand-logo-light" src="${b.logo.light}" alt="${name}"><img class="brand-logo brand-logo-dark" src="${b.logo.dark}" alt="${name}">`;
+    else h1.textContent = name;
+  }
+  const sub = document.querySelector('.brand-block .subtitle');
+  if (sub) sub.textContent = (b.subtitle || 'Calendário Editorial') + (b.owner ? ' · ' + b.owner : '');
+  const foot = document.querySelector('.footer');
+  if (foot) foot.textContent = (name + (b.owner ? ' · ' + b.owner : '')).toUpperCase();
+
+  const lb = document.getElementById('login-brand');
+  if (lb) {
+    if (hasLogo) lb.innerHTML = `<img class="login-logo login-logo-light" src="${b.logo.light}" alt="${name}"><img class="login-logo login-logo-dark" src="${b.logo.dark}" alt="${name}">`;
+    else lb.textContent = name;
+  }
+}
+function adminAuthor() { return (cfg.BRAND && cfg.BRAND.name) ? cfg.BRAND.name : 'Agência'; }
+
+// ============================================================
+// Tema
+// ============================================================
+function loadTheme() {
+  let saved = 'light';
+  try { saved = localStorage.getItem(THEME_KEY) || 'light'; } catch (e) {}
+  document.documentElement.setAttribute('data-theme', saved);
+  updateThemeBtn(saved);
+}
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute('data-theme');
+  const next = cur === 'light' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', next);
+  try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+  updateThemeBtn(next);
+}
+function updateThemeBtn(theme) {
+  const b = document.getElementById('theme-btn');
+  if (b) b.textContent = theme === 'light' ? '◐' : '◑';
+}
+
+// ============================================================
+// Helpers
+// ============================================================
+function todayStr() { return dateToStr(new Date()); }
+function dateToStr(d) {
+  const y = d.getFullYear(), m = String(d.getMonth()+1).padStart(2,'0'), day = String(d.getDate()).padStart(2,'0');
+  return `${y}-${m}-${day}`;
+}
+function strToDate(s) { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); }
+function formatStamp(iso) {
+  const d = new Date(iso);
+  return d.toLocaleDateString('pt-BR', { day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit' });
+}
+function escapeHtml(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function formatBytes(bytes) {
+  if (bytes < 1024) return bytes + ' B';
+  if (bytes < 1024*1024) return (bytes/1024).toFixed(0) + ' KB';
+  return (bytes/1024/1024).toFixed(1) + ' MB';
+}
+function publicUrl(path) {
+  if (!path) return null;
+  return sb.storage.from('media').getPublicUrl(path).data.publicUrl;
+}
+function attUrl(id) {
+  for (const p of state.posts) for (const a of (p.attachments||[])) if (a.id === id) return a.url;
+  return null;
+}
+function attType(id) {
+  for (const p of state.posts) for (const a of (p.attachments||[])) if (a.id === id) return a.type;
+  return '';
+}
+function clientLink(token) {
+  return `${location.origin}${location.pathname}?token=${token}`;
+}
+
+// ============================================================
+// Login (admin)
+// ============================================================
+function showLogin() {
+  document.getElementById('login-bg').style.display = 'flex';
+}
+function hideLogin() {
+  document.getElementById('login-bg').style.display = 'none';
+}
+async function doLogin() {
+  const email = document.getElementById('login-email').value.trim();
+  const pass  = document.getElementById('login-pass').value;
+  const err   = document.getElementById('login-error');
+  const btn   = document.getElementById('login-btn');
+  err.style.display = 'none';
+  if (!email || !pass) { err.textContent = 'Preencha e-mail e senha.'; err.style.display = 'block'; return; }
+  btn.disabled = true; btn.textContent = 'Entrando...';
+  const { error } = await sb.auth.signInWithPassword({ email, password: pass });
+  btn.disabled = false; btn.textContent = 'Entrar';
+  if (error) { err.textContent = 'E-mail ou senha incorretos.'; err.style.display = 'block'; return; }
+  hideLogin();
+  await startAdmin();
+}
+async function doLogout() {
+  await sb.auth.signOut();
+  location.reload();
+}
+
+// ============================================================
+// Init
+// ============================================================
+async function init() {
+  loadTheme();
+  applyBrand();
+
+  if (cfg.DEMO) { isAdmin = true; seedDemo(); goToday(); return; }
+
+  const params = new URLSearchParams(location.search);
+  const token = params.get('token');
+
+  if (token) { await initClient(token); return; }
+
+  const { data: { session } } = await sb.auth.getSession();
+  if (session) { await startAdmin(); }
+  else { showLogin(); }
+}
+
+// Dados de exemplo para a prévia/demo (sem Supabase, sem login)
+function seedDemo() {
+  const y = viewYear = new Date().getFullYear();
+  const m = viewMonth = new Date().getMonth();
+  const d = (day) => `${y}-${String(m+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+  state.clients = [
+    { id: 'c1', name: 'Restaurante Aurora' },
+    { id: 'c2', name: 'Studio Bem-Estar' }
+  ];
+  state.posts = [
+    { id:'p1', client_id:'c1', client:'Restaurante Aurora', channel:'reels', title:'Bastidores da cozinha', copy:'Um olhar por dentro do preparo do prato assinatura.', date:d(4), status:'Aprovado', approvedAt:new Date().toISOString(), approvedBy:'Restaurante Aurora', comments:[{author:'Restaurante Aurora',text:'Ficou lindo, pode publicar.',timestamp:new Date().toISOString()}], attachments:[] },
+    { id:'p2', client_id:'c1', client:'Restaurante Aurora', channel:'ig', title:'Carrossel: novo menu de inverno', copy:'Apresentando os pratos da estação.', date:d(9), status:'Em criação', comments:[], attachments:[] },
+    { id:'p3', client_id:'c2', client:'Studio Bem-Estar', channel:'stories', title:'Sequência de alongamento matinal', copy:'', date:d(9), status:'Ideia', comments:[], attachments:[] },
+    { id:'p4', client_id:'c2', client:'Studio Bem-Estar', channel:'reels', title:'Depoimento de aluna', copy:'História real de transformação.', date:d(16), status:'Publicado', approvedAt:new Date().toISOString(), approvedBy:'Studio Bem-Estar', comments:[], attachments:[] },
+    { id:'p5', client_id:'c1', client:'Restaurante Aurora', channel:'ig', title:'Post institucional: nossa história', copy:'', date:d(16), status:'Ideia', comments:[], attachments:[] },
+    { id:'p6', client_id:'c2', client:'Studio Bem-Estar', channel:'tiktok', title:'Tendência adaptada para o nicho', copy:'', date:d(23), status:'Em criação', comments:[], attachments:[] }
+  ];
+  render();
+}
+
+async function startAdmin() {
+  isAdmin = true;
+  clientToken = null; clientMode = null;
+  document.body.classList.remove('client-mode', 'url-client-mode');
+  ensureLogoutBtn();
+  await loadData();
+  goToday();
+}
+
+function ensureLogoutBtn() {
+  if (document.getElementById('logout-btn')) return;
+  const bar = document.querySelector('.toolbar');
+  if (!bar) return;
+  const b = document.createElement('button');
+  b.id = 'logout-btn'; b.className = 'agency-only'; b.textContent = 'Sair';
+  b.onclick = doLogout;
+  bar.appendChild(b);
+}
+
+// ============================================================
+// Carregar dados — ADMIN (lê as tabelas via Supabase)
+// ============================================================
+async function loadData() {
+  const { data: clients, error: e1 } = await sb.from('clients').select('*').order('name');
+  if (e1) { alert('Erro ao carregar clientes: ' + e1.message); return; }
+  state.clients = clients || [];
+
+  const { data: posts, error: e2 } = await sb
+    .from('posts')
+    .select('*, comments(*), attachments(*)')
+    .order('date');
+  if (e2) { alert('Erro ao carregar conteúdos: ' + e2.message); return; }
+
+  const nameById = {};
+  state.clients.forEach(c => { nameById[c.id] = c.name; });
+
+  state.posts = (posts || []).map(p => ({
+    id: p.id,
+    client_id: p.client_id,
+    client: nameById[p.client_id] || '',
+    channel: p.channel, title: p.title, copy: p.copy || '',
+    date: p.date, status: p.status,
+    approvedAt: p.approved_at, approvedBy: p.approved_by,
+    comments: (p.comments || [])
+      .sort((a,b) => new Date(a.created_at) - new Date(b.created_at))
+      .map(c => ({ author: c.author, text: c.text, timestamp: c.created_at })),
+    attachments: (p.attachments || []).map(a => ({
+      id: a.id, storage_path: a.storage_path, name: a.name, type: a.type,
+      size: a.size, url: publicUrl(a.storage_path)
+    }))
+  }));
+
+  render();
+  if (drawerDate) renderDrawerPosts();
+}
+
+// ============================================================
+// Carregar dados — CLIENTE (via função segura por token)
+// ============================================================
+async function initClient(token) {
+  clientToken = token;
+  isAdmin = false;
+  document.body.classList.add('client-mode', 'url-client-mode');
+  await loadClientBoard();
+}
+
+async function loadClientBoard() {
+  const { data, error } = await sb.rpc('client_board', { p_token: clientToken });
+  if (error) { showClientError('Não foi possível carregar. Tente novamente mais tarde.'); return; }
+  if (!data) { showClientError('Este link não é válido. Peça um novo link à sua agência.'); return; }
+
+  clientMode = data.client.name;
+  state.clients = [{ id: data.client.id, name: data.client.name }];
+  state.posts = (data.posts || []).map(p => ({
+    id: p.id,
+    client_id: data.client.id,
+    client: data.client.name,
+    channel: p.channel, title: p.title, copy: p.copy || '',
+    date: p.date, status: p.status,
+    approvedAt: p.approved_at, approvedBy: p.approved_by,
+    comments: (p.comments || [])
+      .sort((a,b) => new Date(a.created_at) - new Date(b.created_at))
+      .map(c => ({ author: c.author, text: c.text, timestamp: c.created_at })),
+    attachments: (p.attachments || []).map(a => ({
+      id: a.storage_path, storage_path: a.storage_path, name: a.name, type: a.type,
+      size: a.size, url: publicUrl(a.storage_path)
+    }))
+  }));
+
+  const nameEl = document.getElementById('client-mode-name');
+  if (nameEl) nameEl.textContent = clientMode;
+  goToday();
+}
+
+function showClientError(msg) {
+  document.querySelector('.cal-grid').innerHTML =
+    `<div style="grid-column:1/-1; padding:3rem; text-align:center; color:var(--text-secondary);">${escapeHtml(msg)}</div>`;
+  const nav = document.querySelector('.month-nav'); if (nav) nav.style.display = 'none';
+}
+
+// ============================================================
+// Navegação
+// ============================================================
+function shiftMonth(dir) {
+  viewMonth += dir;
+  if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+  if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+  render();
+}
+function goToday() {
+  const t = new Date();
+  viewYear = t.getFullYear(); viewMonth = t.getMonth();
+  render();
+}
+
+// ============================================================
+// Filtros
+// ============================================================
+function updateClientFilter() {
+  const sel = document.getElementById('filter-client');
+  if (clientMode) {
+    sel.innerHTML = `<option value="${escapeHtml(clientMode)}" selected>${escapeHtml(clientMode)}</option>`;
+    sel.disabled = true; return;
+  }
+  sel.disabled = false;
+  const cur = sel.value;
+  sel.innerHTML = '<option value="">Todos os clientes</option>';
+  state.clients.forEach(c => {
+    const o = document.createElement('option');
+    o.value = c.name; o.textContent = c.name;
+    if (c.name === cur) o.selected = true;
+    sel.appendChild(o);
+  });
+}
+function updateClientSelect() {
+  const sel = document.getElementById('m-client');
+  const cur = sel.value;
+  sel.innerHTML = '';
+  if (state.clients.length === 0) {
+    const o = document.createElement('option');
+    o.value = ''; o.textContent = '— Adicione clientes primeiro —';
+    sel.appendChild(o);
+  } else {
+    state.clients.forEach(c => {
+      const o = document.createElement('option');
+      o.value = c.id; o.textContent = c.name;
+      if (c.id === cur) o.selected = true;
+      sel.appendChild(o);
+    });
+  }
+}
+
+// ============================================================
+// Render do calendário
+// ============================================================
+function render() {
+  updateClientFilter();
+  const filterClient = clientMode || document.getElementById('filter-client').value;
+  const filterChannel = document.getElementById('filter-channel').value;
+
+  document.getElementById('month-label').textContent = `${MONTHS[viewMonth]} ${viewYear}`;
+
+  const grid = document.getElementById('cal-grid');
+  grid.innerHTML = '';
+
+  DAYS_SHORT.forEach(d => {
+    const h = document.createElement('div');
+    h.className = 'day-header'; h.textContent = d;
+    grid.appendChild(h);
+  });
+
+  const firstOfMonth = new Date(viewYear, viewMonth, 1);
+  const startDay = firstOfMonth.getDay();
+  const startDate = new Date(viewYear, viewMonth, 1 - startDay);
+  const today = todayStr();
+
+  for (let i = 0; i < 42; i++) {
+    const d = new Date(startDate);
+    d.setDate(startDate.getDate() + i);
+    const dateStr = dateToStr(d);
+    const isOtherMonth = d.getMonth() !== viewMonth;
+    const isToday = dateStr === today;
+
+    const cell = document.createElement('div');
+    cell.className = 'day-cell' + (isOtherMonth ? ' other-month' : '') + (isToday ? ' today' : '');
+    cell.dataset.date = dateStr;
+    cell.onclick = () => openDrawer(dateStr);
+
+    // Arrastar-e-soltar: soltar um conteúdo aqui muda a data dele
+    cell.addEventListener('dragover', (e) => {
+      if (clientMode) return;
+      e.preventDefault(); e.dataTransfer.dropEffect = 'move';
+      cell.classList.add('drag-over');
+    });
+    cell.addEventListener('dragleave', () => cell.classList.remove('drag-over'));
+    cell.addEventListener('drop', (e) => {
+      cell.classList.remove('drag-over');
+      if (clientMode) return;
+      e.preventDefault();
+      const pid = e.dataTransfer.getData('text/plain');
+      if (pid) movePost(pid, cell.dataset.date);
+    });
+
+    const dayNum = document.createElement('div');
+    dayNum.className = 'day-number';
+    dayNum.textContent = d.getDate();
+    cell.appendChild(dayNum);
+
+    const dayPosts = state.posts.filter(p =>
+      p.date === dateStr &&
+      (filterClient === '' || p.client === filterClient) &&
+      (filterChannel === '' || p.channel === filterChannel)
+    );
+
+    dayPosts.slice(0, 3).forEach(p => {
+      const chip = document.createElement('div');
+      chip.className = 'post-chip';
+      if (p.status === 'Aprovado')  chip.classList.add('is-approved');
+      if (p.status === 'Publicado') chip.classList.add('is-published');
+      chip.onclick = (e) => { e.stopPropagation(); openModal(p.id); };
+
+      if (!clientMode) {
+        chip.draggable = true;
+        chip.addEventListener('dragstart', (e) => {
+          e.dataTransfer.setData('text/plain', String(p.id));
+          e.dataTransfer.effectAllowed = 'move';
+          hideHoverPreview();
+        });
+      }
+
+      const commentIcon = (p.comments && p.comments.length > 0)
+        ? `<span class="chip-comment-icon" title="${p.comments.length} comentário(s)">●</span>` : '';
+      const attachIcon = (p.attachments && p.attachments.length > 0)
+        ? `<span class="chip-attachment-icon" title="${p.attachments.length} anexo(s)">▤</span>` : '';
+
+      chip.innerHTML = `
+        <span class="chip-platform">${PLATFORM_ABBR[p.channel] || ''}</span>
+        <span class="chip-title">${escapeHtml(p.title)}</span>
+        ${attachIcon}${commentIcon}
+        <span class="chip-status-dot ${STATUS_CLASS[p.status] || ''}"></span>`;
+
+      let hoverTimeout;
+      chip.addEventListener('mouseenter', () => { hoverTimeout = setTimeout(() => showHoverPreview(p, chip), 250); });
+      chip.addEventListener('mouseleave', () => { clearTimeout(hoverTimeout); hideHoverPreview(); });
+
+      cell.appendChild(chip);
+    });
+
+    if (dayPosts.length > 3) {
+      const more = document.createElement('div');
+      more.className = 'more-indicator';
+      more.textContent = `+${dayPosts.length - 3} mais`;
+      cell.appendChild(more);
+    }
+    grid.appendChild(cell);
+  }
+}
+
+// ============================================================
+// Hover preview
+// ============================================================
+const hoverEl = () => document.getElementById('hover-preview');
+function showHoverPreview(post, target) {
+  const el = hoverEl();
+  let thumbHtml = '';
+  if (post.attachments && post.attachments.length > 0) {
+    const first = post.attachments[0];
+    if (first.type && first.type.startsWith('image/')) thumbHtml = `<img class="hover-thumb" src="${first.url}" alt="" />`;
+    else if (first.type && first.type.startsWith('video/')) thumbHtml = `<video class="hover-thumb" src="${first.url}" muted playsinline preload="metadata"></video>`;
+  }
+  const copy = post.copy ? `<div class="hover-copy">${escapeHtml(post.copy)}</div>` : '';
+  const footer = [];
+  if (post.attachments && post.attachments.length) footer.push(`${post.attachments.length} anexo${post.attachments.length>1?'s':''}`);
+  if (post.comments && post.comments.length) footer.push(`${post.comments.length} comentário${post.comments.length>1?'s':''}`);
+  const footerHtml = footer.length ? `<div class="hover-footer">${footer.join(' · ')}</div>` : '';
+
+  el.innerHTML = `
+    ${thumbHtml}
+    <div class="hover-meta">
+      <span class="hover-platform">${PLATFORM_LABELS[post.channel] || ''}</span>
+      <span class="hover-status">${post.status}</span>
+    </div>
+    <div class="hover-title">${escapeHtml(post.title)}</div>
+    <div class="hover-client">${escapeHtml(post.client)}</div>
+    ${copy}${footerHtml}`;
+
+  el.style.left = '0px'; el.style.top = '0px';
+  el.classList.add('visible');
+  requestAnimationFrame(() => {
+    const chipRect = target.getBoundingClientRect();
+    const previewRect = el.getBoundingClientRect();
+    let left = chipRect.right + 12, top = chipRect.top;
+    if (left + previewRect.width > window.innerWidth - 16) left = chipRect.left - previewRect.width - 12;
+    if (left < 16) left = 16;
+    if (top + previewRect.height > window.innerHeight - 16) top = window.innerHeight - previewRect.height - 16;
+    if (top < 16) top = 16;
+    el.style.left = left + 'px'; el.style.top = top + 'px';
+  });
+}
+function hideHoverPreview() { hoverEl().classList.remove('visible'); }
+
+// ============================================================
+// Drawer (dia)
+// ============================================================
+function openDrawer(dateStr) {
+  drawerDate = dateStr;
+  const d = strToDate(dateStr);
+  document.getElementById('drawer-date').textContent = `${d.getDate()} de ${MONTHS[d.getMonth()].toLowerCase()}`;
+  document.getElementById('drawer-weekday').textContent = DAYS_FULL[d.getDay()];
+  renderDrawerPosts();
+  document.getElementById('drawer-bg').classList.add('open');
+  document.getElementById('drawer').classList.add('open');
+}
+function closeDrawer(event) {
+  if (event && event.target.id !== 'drawer-bg' && event.currentTarget && event.currentTarget.id !== 'drawer-bg') return;
+  document.getElementById('drawer-bg').classList.remove('open');
+  document.getElementById('drawer').classList.remove('open');
+  drawerDate = null;
+}
+function renderDrawerPosts() {
+  const body = document.getElementById('drawer-body');
+  body.innerHTML = '';
+  const filterClient = clientMode || '';
+  let dayPosts = state.posts.filter(p => p.date === drawerDate);
+  if (filterClient) dayPosts = dayPosts.filter(p => p.client === filterClient);
+
+  if (dayPosts.length === 0) {
+    body.innerHTML = clientMode
+      ? '<div class="drawer-empty">Sem conteúdo programado para esse dia.</div>'
+      : '<div class="drawer-empty">Sem conteúdo programado nesse dia.<br>Use o botão abaixo para adicionar.</div>';
+    return;
+  }
+
+  const byClient = {};
+  dayPosts.forEach(p => { (byClient[p.client] = byClient[p.client] || []).push(p); });
+
+  Object.keys(byClient).sort().forEach(client => {
+    const title = document.createElement('div');
+    title.className = 'drawer-section-title'; title.textContent = client;
+    body.appendChild(title);
+
+    byClient[client].forEach(p => {
+      const div = document.createElement('div');
+      div.className = 'drawer-post';
+      div.onclick = () => openModal(p.id);
+
+      const editBtn = !clientMode ? `<button onclick="event.stopPropagation(); openModal('${p.id}')">Editar</button>` : '';
+      const delBtn  = !clientMode ? `<button class="btn-del" onclick="event.stopPropagation(); deletePost('${p.id}')">Excluir</button>` : '';
+      const approveBtn = clientMode && p.status !== 'Aprovado' && p.status !== 'Publicado'
+        ? `<button onclick="event.stopPropagation(); openModal('${p.id}')">Revisar e aprovar</button>` : '';
+      const viewBtn = clientMode && (p.status === 'Aprovado' || p.status === 'Publicado')
+        ? `<button onclick="event.stopPropagation(); openModal('${p.id}')">Ver</button>` : '';
+      const tags = [];
+      if (p.attachments && p.attachments.length) tags.push(`${p.attachments.length} anexo${p.attachments.length>1?'s':''}`);
+      if (p.comments && p.comments.length) tags.push(`${p.comments.length} comentário${p.comments.length>1?'s':''}`);
+      const tagHtml = tags.length ? `<span style="font-size:10px; color:var(--text-tertiary); margin-left:auto;">${tags.join(' · ')}</span>` : '';
+
+      div.innerHTML = `
+        <div class="drawer-post-meta">
+          <span class="drawer-post-platform">${PLATFORM_LABELS[p.channel] || ''}</span>
+          <span class="drawer-post-status">${p.status}</span>
+          ${tagHtml}
+        </div>
+        <div class="drawer-post-title">${escapeHtml(p.title)}</div>
+        <div class="drawer-post-actions">${editBtn}${approveBtn}${viewBtn}${delBtn}</div>`;
+      body.appendChild(div);
+    });
+  });
+}
+function addPostToDay() { if (drawerDate) openModal(null, drawerDate); }
+
+// ============================================================
+// Modal — post
+// ============================================================
+function openModal(id, dateOverride) {
+  hideHoverPreview();
+  updateClientSelect();
+  editingId = id || null;
+  document.getElementById('modal-title').textContent = id ? (clientMode ? 'Conteúdo' : 'Editar conteúdo') : 'Novo conteúdo';
+
+  const approvalSection = document.getElementById('approval-section');
+  const attachSection = document.getElementById('attachments-section');
+  const readonlyView = document.getElementById('post-readonly-view');
+
+  if (id) {
+    const p = state.posts.find(x => x.id === id);
+    if (p) {
+      document.getElementById('m-client').value = p.client_id || '';
+      document.getElementById('m-channel').value = p.channel;
+      document.getElementById('m-title').value = p.title;
+      document.getElementById('m-copy').value = p.copy || '';
+      document.getElementById('m-date').value = p.date;
+      document.getElementById('m-status').value = p.status;
+
+      const d = strToDate(p.date);
+      readonlyView.innerHTML = `
+        <div class="post-readonly-meta">
+          <span class="post-readonly-platform">${PLATFORM_LABELS[p.channel] || ''}</span>
+          <span class="post-readonly-date">${d.getDate()} de ${MONTHS[d.getMonth()].toLowerCase()}</span>
+        </div>
+        <div class="post-readonly-title">${escapeHtml(p.title)}</div>
+        ${p.copy ? `<div class="post-readonly-copy">${escapeHtml(p.copy)}</div>` : ''}`;
+
+      attachSection.style.display = 'block';
+      renderAttachments(p);
+      approvalSection.style.display = 'block';
+      renderApprovalUI(p);
+    }
+  } else {
+    document.getElementById('m-client').value = (state.clients[0] && state.clients[0].id) || '';
+    document.getElementById('m-channel').value = 'ig';
+    document.getElementById('m-title').value = '';
+    document.getElementById('m-copy').value = '';
+    document.getElementById('m-date').value = dateOverride || todayStr();
+    document.getElementById('m-status').value = 'Ideia';
+    attachSection.style.display = 'none';
+    approvalSection.style.display = 'none';
+    readonlyView.innerHTML = '';
+  }
+
+  const delBtn = ensureModalDeleteBtn();
+  if (delBtn) delBtn.style.display = (id && !clientMode) ? 'inline-block' : 'none';
+
+  document.getElementById('modal-bg').classList.add('open');
+}
+
+// ============================================================
+// Anexos (Supabase Storage)
+// ============================================================
+function renderAttachments(post) {
+  const list = document.getElementById('attachments-list');
+  list.innerHTML = '';
+  if (!post.attachments || post.attachments.length === 0) {
+    list.innerHTML = '<div class="attachments-empty">Nenhum design ou vídeo enviado ainda.</div>';
+    return;
+  }
+  post.attachments.forEach(att => {
+    const div = document.createElement('div');
+    div.className = 'attachment-item';
+    let thumbHtml = '';
+    if (att.type && att.type.startsWith('image/')) {
+      thumbHtml = `<img class="attachment-thumb" src="${att.url}" alt="" onclick="openLightbox('${att.id}','image')" />`;
+    } else if (att.type && att.type.startsWith('video/')) {
+      thumbHtml = `<div class="attachment-thumb-video" onclick="openLightbox('${att.id}','video')">
+        <video src="${att.url}" muted playsinline preload="metadata"></video><div class="play-icon">▶</div></div>`;
+    }
+    const delBtn = !clientMode ? `<button class="btn-del-att" onclick="deleteAttachment('${att.id}')">Excluir</button>` : '';
+    const typeLabel = att.type && att.type.startsWith('image/') ? 'Imagem' : 'Vídeo';
+    div.innerHTML = `
+      ${thumbHtml}
+      <div class="attachment-info">
+        <div class="attachment-name">${escapeHtml(att.name)}</div>
+        <div class="attachment-meta">${typeLabel.toUpperCase()} · ${formatBytes(att.size)}</div>
+      </div>
+      <div class="attachment-actions">
+        <button onclick="openLightbox('${att.id}','${att.type && att.type.startsWith('image/') ? 'image' : 'video'}')">Ver</button>
+        ${delBtn}
+      </div>`;
+    list.appendChild(div);
+  });
+}
+
+async function handleFileUpload(files) {
+  if (cfg.DEMO) { alert('Na prévia o envio de arquivos fica desativado. No app real da Gabi, funciona normalmente.'); return; }
+  if (!editingId) { alert('Salve o conteúdo antes de adicionar anexos.'); return; }
+  const p = state.posts.find(x => x.id === editingId);
+  if (!p) return;
+  for (const file of files) {
+    if (file.size > MAX_FILE_SIZE) { alert(`O arquivo "${file.name}" é maior que 100MB.`); continue; }
+    if (!file.type.startsWith('image/') && !file.type.startsWith('video/')) { alert(`"${file.name}" não é imagem nem vídeo.`); continue; }
+    const safe = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+    const path = `${editingId}/${Date.now()}_${Math.random().toString(36).slice(2,8)}_${safe}`;
+    const { error: upErr } = await sb.storage.from('media').upload(path, file, { contentType: file.type });
+    if (upErr) { alert(`Erro ao enviar "${file.name}": ${upErr.message}`); continue; }
+    const { error: insErr } = await sb.from('attachments').insert({
+      post_id: editingId, storage_path: path, name: file.name, type: file.type, size: file.size
+    });
+    if (insErr) { alert(`Erro ao registrar "${file.name}": ${insErr.message}`); }
+  }
+  await loadData();
+  const np = state.posts.find(x => x.id === editingId);
+  if (np) renderAttachments(np);
+}
+
+async function deleteAttachment(attId) {
+  if (!confirm('Excluir este anexo?')) return;
+  const p = state.posts.find(x => x.id === editingId);
+  if (!p) return;
+  const att = (p.attachments || []).find(a => a.id === attId);
+  if (att && att.storage_path) { await sb.storage.from('media').remove([att.storage_path]); }
+  await sb.from('attachments').delete().eq('id', attId);
+  await loadData();
+  const np = state.posts.find(x => x.id === editingId);
+  if (np) renderAttachments(np);
+}
+
+// ============================================================
+// Lightbox
+// ============================================================
+function openLightbox(fileId, type) {
+  const url = attUrl(fileId);
+  if (!url) return;
+  const content = document.getElementById('lightbox-content');
+  content.innerHTML = type === 'image'
+    ? `<img src="${url}" alt="" />`
+    : `<video src="${url}" controls autoplay style="max-width:100%; max-height:92vh;"></video>`;
+  document.getElementById('lightbox-bg').classList.add('open');
+}
+function closeLightbox(event) {
+  if (event && event.target.id !== 'lightbox-bg' && !event.target.classList.contains('lightbox-close')) return;
+  document.getElementById('lightbox-bg').classList.remove('open');
+  document.getElementById('lightbox-content').innerHTML = '';
+}
+
+// ============================================================
+// Aprovação e comentários
+// ============================================================
+function renderApprovalUI(post) {
+  const status = document.getElementById('approval-status');
+  const subtitle = document.getElementById('approval-subtitle');
+  const approveBtn = document.getElementById('approve-btn');
+
+  if (post.status === 'Aprovado' || post.status === 'Publicado') {
+    status.classList.add('is-approved'); status.classList.remove('is-pending');
+    const stamp = post.approvedAt ? `Aprovado em ${formatStamp(post.approvedAt)}` : 'Conteúdo aprovado';
+    const by = post.approvedBy ? ` por ${post.approvedBy}` : '';
+    status.innerHTML = `<div class="check">✓</div><div>
+        <div class="approval-text-main">${stamp}${by}</div>
+        <div class="approval-text-sub">${post.status === 'Publicado' ? 'Já publicado' : 'Pronto para publicação'}</div></div>`;
+    subtitle.textContent = 'Aprovado';
+    approveBtn.disabled = true; approveBtn.textContent = '✓ Aprovado';
+  } else {
+    status.classList.add('is-pending'); status.classList.remove('is-approved');
+    status.innerHTML = `<div class="check">·</div><div>
+        <div class="approval-text-main">Aguardando aprovação</div>
+        <div class="approval-text-sub">Revise o conteúdo, deixe um comentário se quiser e aprove para liberar a publicação</div></div>`;
+    subtitle.textContent = 'Aguardando revisão';
+    approveBtn.disabled = false; approveBtn.textContent = '✓ Aprovar conteúdo';
+  }
+  renderComments(post);
+  document.getElementById('comment-input').value = '';
+}
+
+function renderComments(post) {
+  const list = document.getElementById('comments-list');
+  list.innerHTML = '';
+  if (!post.comments || post.comments.length === 0) {
+    list.innerHTML = '<div class="comments-empty">Nenhum comentário ainda.</div>';
+    return;
+  }
+  post.comments.forEach(c => {
+    const div = document.createElement('div');
+    div.className = 'comment-item';
+    div.innerHTML = `
+      <div class="comment-meta">
+        <span class="comment-author">${escapeHtml(c.author)}</span>
+        <span class="comment-time">${formatStamp(c.timestamp)}</span>
+      </div>
+      <div class="comment-text">${escapeHtml(c.text)}</div>`;
+    list.appendChild(div);
+  });
+}
+
+async function addCommentOnly() {
+  if (!editingId) return;
+  const input = document.getElementById('comment-input');
+  const text = input.value.trim();
+  if (!text) { alert('Escreva um comentário antes.'); return; }
+
+  if (cfg.DEMO) {
+    const p = state.posts.find(x => x.id === editingId);
+    const author = clientMode || 'Cliente';
+    p.comments = p.comments || [];
+    p.comments.push({ author, text, timestamp: new Date().toISOString() });
+    renderComments(p); input.value = ''; render(); if (drawerDate) renderDrawerPosts();
+    return;
+  }
+
+  if (clientToken) {
+    const { error } = await sb.rpc('client_add_comment', { p_token: clientToken, p_post_id: editingId, p_text: text });
+    if (error) { alert('Erro ao comentar: ' + error.message); return; }
+    await loadClientBoard();
+  } else {
+    const author = clientMode || adminAuthor();
+    const { error } = await sb.from('comments').insert({ post_id: editingId, author, text });
+    if (error) { alert('Erro ao comentar: ' + error.message); return; }
+    await loadData();
+  }
+  const p = state.posts.find(x => x.id === editingId);
+  if (p) renderComments(p);
+  input.value = '';
+}
+
+async function approveContent() {
+  if (!editingId) return;
+  const input = document.getElementById('comment-input');
+  const text = input.value.trim();
+
+  if (cfg.DEMO) {
+    const p = state.posts.find(x => x.id === editingId);
+    const author = clientMode || 'Cliente';
+    p.comments = p.comments || [];
+    if (text) p.comments.push({ author, text, timestamp: new Date().toISOString() });
+    p.comments.push({ author, text: 'Conteúdo aprovado.', timestamp: new Date().toISOString() });
+    p.status = 'Aprovado';
+    p.approvedAt = new Date().toISOString();
+    p.approvedBy = author;
+    const msD = document.getElementById('m-status'); if (msD) msD.value = 'Aprovado';
+    renderApprovalUI(p); render(); if (drawerDate) renderDrawerPosts();
+    return;
+  }
+
+  if (clientToken) {
+    const { error } = await sb.rpc('client_approve', { p_token: clientToken, p_post_id: editingId, p_comment: text || null });
+    if (error) { alert('Erro ao aprovar: ' + error.message); return; }
+    await loadClientBoard();
+  } else {
+    const author = clientMode || adminAuthor();
+    if (text) await sb.from('comments').insert({ post_id: editingId, author, text });
+    await sb.from('comments').insert({ post_id: editingId, author, text: 'Conteúdo aprovado.' });
+    const { error } = await sb.from('posts').update({
+      status: 'Aprovado', approved_at: new Date().toISOString(), approved_by: author
+    }).eq('id', editingId);
+    if (error) { alert('Erro ao aprovar: ' + error.message); return; }
+    await loadData();
+  }
+  const ms = document.getElementById('m-status'); if (ms) ms.value = 'Aprovado';
+  const p = state.posts.find(x => x.id === editingId);
+  if (p) renderApprovalUI(p);
+}
+
+// ============================================================
+// Salvar / excluir post (admin)
+// ============================================================
+function closeModal() {
+  document.getElementById('modal-bg').classList.remove('open');
+  editingId = null;
+}
+
+async function savePost() {
+  const client_id = document.getElementById('m-client').value;
+  const channel = document.getElementById('m-channel').value;
+  const title = document.getElementById('m-title').value.trim();
+  const copy = document.getElementById('m-copy').value.trim();
+  const date = document.getElementById('m-date').value;
+  const status = document.getElementById('m-status').value;
+  if (!client_id) { alert('Selecione ou cadastre um cliente.'); return; }
+  if (!title || !date) { alert('Preencha título e data.'); return; }
+
+  if (cfg.DEMO) {
+    const cli = state.clients.find(c => c.id === client_id);
+    const cname = cli ? cli.name : '';
+    if (editingId) {
+      const p = state.posts.find(x => x.id === editingId);
+      Object.assign(p, { client_id, client: cname, channel, title, copy, date, status });
+      if (status !== 'Aprovado' && status !== 'Publicado') { delete p.approvedAt; delete p.approvedBy; }
+      renderApprovalUI(p); renderAttachments(p);
+    } else {
+      const np = { id: 'd' + Date.now(), client_id, client: cname, channel, title, copy, date, status, comments: [], attachments: [] };
+      state.posts.push(np); editingId = np.id;
+      document.getElementById('attachments-section').style.display = 'block';
+      document.getElementById('approval-section').style.display = 'block';
+      document.getElementById('modal-title').textContent = 'Editar conteúdo';
+      renderAttachments(np); renderApprovalUI(np);
+    }
+    render(); if (drawerDate) renderDrawerPosts();
+    return;
+  }
+
+  const payload = { client_id, channel, title, copy, date, status };
+  if (status !== 'Aprovado' && status !== 'Publicado') { payload.approved_at = null; payload.approved_by = null; }
+
+  if (editingId) {
+    const { error } = await sb.from('posts').update(payload).eq('id', editingId);
+    if (error) { alert('Erro ao salvar: ' + error.message); return; }
+    await loadData();
+    const p = state.posts.find(x => x.id === editingId);
+    if (p) { renderApprovalUI(p); renderAttachments(p); }
+  } else {
+    const { data, error } = await sb.from('posts').insert(payload).select().single();
+    if (error) { alert('Erro ao salvar: ' + error.message); return; }
+    editingId = data.id;
+    await loadData();
+    document.getElementById('attachments-section').style.display = 'block';
+    document.getElementById('approval-section').style.display = 'block';
+    document.getElementById('modal-title').textContent = 'Editar conteúdo';
+    const p = state.posts.find(x => x.id === editingId);
+    if (p) { renderAttachments(p); renderApprovalUI(p); }
+  }
+}
+
+async function deletePost(id) {
+  if (!confirm('Excluir este conteúdo?')) return;
+  if (cfg.DEMO) {
+    state.posts = state.posts.filter(p => p.id !== id);
+    render(); if (drawerDate) renderDrawerPosts();
+    return;
+  }
+  const p = state.posts.find(x => x.id === id);
+  if (p && p.attachments && p.attachments.length) {
+    const paths = p.attachments.map(a => a.storage_path).filter(Boolean);
+    if (paths.length) await sb.storage.from('media').remove(paths);
+  }
+  const { error } = await sb.from('posts').delete().eq('id', id);
+  if (error) { alert('Erro ao excluir: ' + error.message); return; }
+  await loadData();
+}
+
+// Mover um conteúdo para outra data (arrastar-e-soltar no calendário)
+async function movePost(id, newDate) {
+  const p = state.posts.find(x => x.id === id);
+  if (!p || !newDate || p.date === newDate) return;
+  if (cfg.DEMO) {
+    p.date = newDate;
+    render(); if (drawerDate) renderDrawerPosts();
+    return;
+  }
+  const { error } = await sb.from('posts').update({ date: newDate }).eq('id', id);
+  if (error) { alert('Erro ao mover: ' + error.message); return; }
+  await loadData();
+}
+
+// Botão de excluir dentro do modal do conteúdo (admin)
+function ensureModalDeleteBtn() {
+  let b = document.getElementById('modal-del-btn');
+  if (!b) {
+    const actions = document.querySelector('#modal-bg .modal-actions');
+    if (!actions) return null;
+    b = document.createElement('button');
+    b.id = 'modal-del-btn';
+    b.type = 'button';
+    b.textContent = 'Excluir';
+    b.style.cssText = 'font-size:13px;padding:8px 18px;cursor:pointer;border-radius:6px;font-family:inherit;background:transparent;border:1px solid var(--danger);color:var(--danger);margin-right:auto;';
+    b.onclick = deleteCurrentPost;
+    actions.insertBefore(b, actions.firstChild);
+  }
+  return b;
+}
+async function deleteCurrentPost() {
+  const id = editingId;
+  if (!id) return;
+  await deletePost(id);
+  if (!state.posts.find(p => p.id === id)) closeModal();
+}
+
+// ============================================================
+// Gerenciar clientes (+ link de aprovação por cliente)
+// ============================================================
+function openClientManager() { renderClientList(); document.getElementById('client-modal-bg').classList.add('open'); }
+function closeClientManager() { document.getElementById('client-modal-bg').classList.remove('open'); updateClientFilter(); render(); }
+
+function renderClientList() {
+  const list = document.getElementById('client-list');
+  list.innerHTML = '';
+  if (state.clients.length === 0) { list.innerHTML = '<div class="drawer-empty">Sem clientes cadastrados.</div>'; return; }
+  state.clients.forEach(c => {
+    const div = document.createElement('div');
+    div.className = 'client-item';
+    div.innerHTML = `
+      <input type="text" value="${escapeHtml(c.name)}" onchange="renameClient('${c.id}', this.value)" />
+      <button class="client-item-del" title="Copiar link de aprovação do cliente" onclick="copyClientLink('${c.access_token}', this)" style="font-size:12px;">link</button>
+      <button class="client-item-del" onclick="removeClient('${c.id}')">×</button>`;
+    list.appendChild(div);
+  });
+}
+function copyClientLink(token, btn) {
+  const link = clientLink(token);
+  navigator.clipboard.writeText(link).then(() => {
+    const old = btn.textContent; btn.textContent = 'copiado!';
+    setTimeout(() => { btn.textContent = old; }, 1500);
+  }).catch(() => { prompt('Copie o link do cliente:', link); });
+}
+async function addClient() {
+  const input = document.getElementById('new-client-input');
+  const name = input.value.trim();
+  if (!name) return;
+  if (state.clients.some(c => c.name === name)) { alert('Esse cliente já existe.'); return; }
+  if (cfg.DEMO) {
+    state.clients.push({ id: 'd' + Date.now(), name, access_token: 'demo-' + Math.random().toString(36).slice(2, 10) });
+    input.value = ''; renderClientList(); updateClientFilter(); render();
+    return;
+  }
+  const { error } = await sb.from('clients').insert({ name });
+  if (error) { alert('Erro ao adicionar: ' + error.message); return; }
+  input.value = '';
+  await loadData();
+  renderClientList();
+}
+async function renameClient(id, newName) {
+  newName = newName.trim();
+  if (!newName) { renderClientList(); return; }
+  if (cfg.DEMO) {
+    const c = state.clients.find(x => x.id === id); if (c) c.name = newName;
+    state.posts.forEach(p => { if (p.client_id === id) p.client = newName; });
+    renderClientList(); render();
+    return;
+  }
+  const { error } = await sb.from('clients').update({ name: newName }).eq('id', id);
+  if (error) { alert('Erro ao renomear: ' + error.message); renderClientList(); return; }
+  await loadData();
+  renderClientList();
+}
+async function removeClient(id) {
+  const c = state.clients.find(x => x.id === id);
+  const count = state.posts.filter(p => p.client_id === id).length;
+  let msg = `Excluir o cliente "${c ? c.name : ''}"?`;
+  if (count > 0) msg += `\n\nIsso vai apagar também ${count} conteúdo(s) vinculado(s) a esse cliente.`;
+  if (!confirm(msg)) return;
+  if (cfg.DEMO) {
+    state.posts = state.posts.filter(p => p.client_id !== id);
+    state.clients = state.clients.filter(c => c.id !== id);
+    renderClientList(); updateClientFilter(); render();
+    return;
+  }
+  const { error } = await sb.from('clients').delete().eq('id', id);
+  if (error) { alert('Erro ao excluir: ' + error.message); return; }
+  await loadData();
+  renderClientList();
+}
+
+// ============================================================
+// Modo cliente (preview do admin)
+// ============================================================
+function enterClientMode() {
+  if (state.clients.length === 0) { alert('Cadastre clientes antes de usar o modo cliente.'); return; }
+  const sel = document.getElementById('cm-picker-select');
+  sel.innerHTML = '';
+  state.clients.forEach(c => { const o = document.createElement('option'); o.value = c.name; o.textContent = c.name; sel.appendChild(o); });
+  document.getElementById('cm-picker-bg').classList.add('open');
+}
+function closeClientPicker() { document.getElementById('cm-picker-bg').classList.remove('open'); }
+function confirmClientMode() {
+  const client = document.getElementById('cm-picker-select').value;
+  if (!client) return;
+  clientMode = client;
+  document.body.classList.add('client-mode');
+  document.getElementById('client-mode-name').textContent = client;
+  closeClientPicker();
+  render();
+}
+function exitClientMode() {
+  if (clientToken) return; // cliente de verdade não sai do modo
+  clientMode = null;
+  document.body.classList.remove('client-mode');
+  document.getElementById('filter-client').disabled = false;
+  render();
+}
+
+// ============================================================
+// Wire up
+// ============================================================
+document.getElementById('filter-client').addEventListener('change', render);
+document.getElementById('filter-channel').addEventListener('change', render);
+document.getElementById('modal-bg').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(); });
+document.getElementById('client-modal-bg').addEventListener('click', e => { if (e.target === e.currentTarget) closeClientManager(); });
+document.getElementById('cm-picker-bg').addEventListener('click', e => { if (e.target === e.currentTarget) closeClientPicker(); });
+document.getElementById('file-input').addEventListener('change', e => {
+  if (e.target.files && e.target.files.length) { handleFileUpload(Array.from(e.target.files)); e.target.value = ''; }
+});
+
+init();
+
+</script>
+</body>
+</html>
