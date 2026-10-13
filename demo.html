@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Cadência · B Mídia</title>
+<title>Belarte · B Mídia</title>
 <style>
   :root[data-theme="light"] {
     --bg: #FAFAF8;
@@ -616,7 +616,7 @@
 <!-- Login (admin) -->
 <div class="modal-bg" id="login-bg" style="z-index:300; display:none;">
   <div class="modal" style="width:380px;">
-    <h3 id="login-brand">Cadência</h3>
+    <h3 id="login-brand">Belarte</h3>
     <p style="font-size:12px; color:var(--text-secondary); margin-bottom:1rem; letter-spacing:0.04em;">Acesso da equipe</p>
     <label>E-mail</label>
     <input type="email" id="login-email" autocomplete="username" />
@@ -632,7 +632,7 @@
 
 <div class="header">
   <div class="brand-block">
-    <h1>Cadência</h1>
+    <h1>Belarte</h1>
     <div class="subtitle">Calendário Editorial · B Mídia</div>
   </div>
   <div class="toolbar">
@@ -796,11 +796,11 @@
 <!-- Hover preview -->
 <div class="hover-preview" id="hover-preview"></div>
 
-<div class="footer">CADÊNCIA · B MÍDIA</div>
+<div class="footer">BELARTE · B MÍDIA</div>
 
 <script>
 // ============================================================
-// Cadência · App conectado ao Supabase
+// Belarte · App conectado ao Supabase
 // Config e marca ficam em window.CADENCIA_CONFIG (topo do HTML)
 // ============================================================
 const cfg = window.CADENCIA_CONFIG;
@@ -829,7 +829,7 @@ let isAdmin = false;
 // ============================================================
 function applyBrand() {
   const b = cfg.BRAND || {};
-  const name = b.name || 'Cadência';
+  const name = b.name || 'Belarte';
   document.title = name + (b.owner ? ' · ' + b.owner : '');
 
   // Fontes (Google Fonts)

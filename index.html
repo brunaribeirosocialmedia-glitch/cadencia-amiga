@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Cadência · B Mídia</title>
+<title>Belarte · B Mídia</title>
 <style>
   :root[data-theme="light"] {
     --bg: #FAFAF8;
@@ -612,7 +612,7 @@
     window.CADENCIA_CONFIG = {
       SUPABASE_URL: 'https://ooewalennwharyxutral.supabase.co',
       SUPABASE_KEY: 'sb_publishable_ZPLxGJqaCPMscwJUyVKe7g_eUVKCUTT',
-      BRAND: { name: 'Cadência', subtitle: 'Calendário Editorial', owner: '' }
+      BRAND: { name: 'Belarte', subtitle: 'Calendário Editorial', owner: '' }
     };
   </script>
 </head>
@@ -621,7 +621,7 @@
 <!-- Login (admin) -->
 <div class="modal-bg" id="login-bg" style="z-index:300; display:none;">
   <div class="modal" style="width:380px;">
-    <h3 id="login-brand">Cadência</h3>
+    <h3 id="login-brand">Belarte</h3>
     <p style="font-size:12px; color:var(--text-secondary); margin-bottom:1rem; letter-spacing:0.04em;">Acesso da equipe</p>
     <label>E-mail</label>
     <input type="email" id="login-email" autocomplete="username" />
@@ -637,7 +637,7 @@
 
 <div class="header">
   <div class="brand-block">
-    <h1>Cadência</h1>
+    <h1>Belarte</h1>
     <div class="subtitle">Calendário Editorial · B Mídia</div>
   </div>
   <div class="toolbar">
@@ -801,11 +801,11 @@
 <!-- Hover preview -->
 <div class="hover-preview" id="hover-preview"></div>
 
-<div class="footer">CADÊNCIA · B MÍDIA</div>
+<div class="footer">BELARTE · B MÍDIA</div>
 
 <script>
 // ============================================================
-// Cadência · App conectado ao Supabase
+// Belarte · App conectado ao Supabase
 // Config e marca ficam em window.CADENCIA_CONFIG (topo do HTML)
 // ============================================================
 const cfg = window.CADENCIA_CONFIG;
@@ -834,15 +834,15 @@ let isAdmin = false;
 // ============================================================
 function applyBrand() {
   const b = cfg.BRAND || {};
-  document.title = (b.name || 'Cadência') + (b.owner ? ' · ' + b.owner : '');
+  document.title = (b.name || 'Belarte') + (b.owner ? ' · ' + b.owner : '');
   const h1 = document.querySelector('.brand-block h1');
   const sub = document.querySelector('.brand-block .subtitle');
   const foot = document.querySelector('.footer');
   const loginBrand = document.getElementById('login-brand');
-  if (h1)  h1.textContent = b.name || 'Cadência';
+  if (h1)  h1.textContent = b.name || 'Belarte';
   if (sub) sub.textContent = (b.subtitle || 'Calendário Editorial') + (b.owner ? ' · ' + b.owner : '');
-  if (foot) foot.textContent = ((b.name || 'Cadência') + (b.owner ? ' · ' + b.owner : '')).toUpperCase();
-  if (loginBrand) loginBrand.textContent = b.name || 'Cadência';
+  if (foot) foot.textContent = ((b.name || 'Belarte') + (b.owner ? ' · ' + b.owner : '')).toUpperCase();
+  if (loginBrand) loginBrand.textContent = b.name || 'Belarte';
 }
 function adminAuthor() { return (cfg.BRAND && cfg.BRAND.name) ? cfg.BRAND.name : 'Agência'; }
 
